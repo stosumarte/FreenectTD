@@ -37,6 +37,8 @@ fi
 # Create destination directory if it doesn't exist
 rm -rf "${PLUGIN_DEST}/${BUNDLE_NAME}"
 mkdir -p "${PLUGIN_DEST}"
+# This script runs as root: give back the folders mkdir may have created, or TD can't write Plugins.json
+chown "${USER_NAME}" "${USER_HOME}/Library/Application Support/Derivative" "${USER_HOME}/Library/Application Support/Derivative/TouchDesigner099" "${PLUGIN_DEST}"
 ditto "${PLUGIN_SRC}" "${PLUGIN_DEST}/${BUNDLE_NAME}"
 
 # Chown to the user
